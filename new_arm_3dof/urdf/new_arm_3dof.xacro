@@ -1,0 +1,112 @@
+<robot name="new_arm_3dof">
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="1.6477E-16 7.2306E-19 0.005" rpy="0 0 0" />
+      <mass value="0.07854" />
+      <inertia ixx="4.9742E-05" ixy="2.3217E-34" ixz="1.6055E-18" iyy="4.9742E-05" iyz="7.004E-21" izz="9.8175E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://new_arm_3dof/meshes/visual/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.5 0.5 0.5 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://new_arm_3dof/meshes/collision/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link_1">
+    <inertial>
+      <origin xyz="-0.0025921 -3.8894E-17 0.057143" rpy="0 0 0" />
+      <mass value="0.057146" />
+      <inertia ixx="6.1218E-05" ixy="-2.5231E-20" ixz="6.2619E-06" iyy="6.2919E-05" iyz="9.3379E-20" izz="6.1653E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://new_arm_3dof/meshes/visual/link_1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://new_arm_3dof/meshes/collision/link_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_1" type="revolute">
+    <origin xyz="0 0 0.01" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="link_1" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="3.142" effort="200" velocity="5" />
+  </joint>
+  <link name="link_2">
+    <inertial>
+      <origin xyz="2.2245E-16 0.05 -0.020457" rpy="0 0 0" />
+      <mass value="0.065204" />
+      <inertia ixx="8.8267E-05" ixy="3.845E-20" ixz="3.7357E-20" iyy="7.9175E-06" iyz="2.4206E-18" izz="8.5443E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://new_arm_3dof/meshes/visual/link_2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://new_arm_3dof/meshes/collision/link_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_2" type="revolute">
+    <origin xyz="-0.025 0 0.1" rpy="1.5708 0 1.5708" />
+    <parent link="link_1" />
+    <child link="link_2" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-1.57" upper="1.57" effort="200" velocity="3" />
+  </joint>
+  <link name="link_3">
+    <inertial>
+      <origin xyz="-8.5735E-17 0.0311 0.021729" rpy="0 0 0" />
+      <mass value="0.045283" />
+      <inertia ixx="3.1538E-05" ixy="2.2283E-21" ixz="2.9099E-21" iyy="5.074E-06" iyz="-4.5204E-06" izz="2.9938E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://new_arm_3dof/meshes/visual/link_3.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://new_arm_3dof/meshes/collision/link_3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_3" type="revolute">
+    <origin xyz="0 0.1 0" rpy="0 0 0" />
+    <parent link="link_2" />
+    <child link="link_3" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="3.142" effort="200" velocity="3" />
+  </joint>
+</robot>

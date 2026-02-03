@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: new_arm_3dof
+    relative_path: urdf/new_arm_3dof.xacro
+  srdf:
+    relative_path: config/arm_2dof.srdf
+  package_settings:
+    author_name: jenil Aka_unkownLEGEND
+    author_email: jenilpatel2711@gmail.com
+    generated_timestamp: 1770046153
